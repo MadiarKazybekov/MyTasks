@@ -6,9 +6,13 @@ description = "My Tasks - Flet To-Do application"
 requires-python = ">=3.14"
 dependencies = [
     "flet==1.1.4",
-    "flet-cli",
     "supabase",
     "python-dotenv",
+]
+
+[dependency-groups]
+dev = [
+    "flet-cli==1.1.4",
 ]
 
 [tool.flet]
