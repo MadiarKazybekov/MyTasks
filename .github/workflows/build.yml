@@ -23,6 +23,7 @@ jobs:
           runner-python-version: "3.14"
           bundled-python-version: "3.14"
           build-number: ${{ github.run_number }}
+          args: "--include .env"
 
       - name: Upload APK
         uses: actions/upload-artifact@v6
@@ -30,4 +31,3 @@ jobs:
           name: MyTasks-APK
           path: ${{ steps.build.outputs.output-path }}/*.apk
           if-no-files-found: error
-

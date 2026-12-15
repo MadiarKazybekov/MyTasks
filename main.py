@@ -1,18 +1,28 @@
 import os
+from pathlib import Path
 
 import flet as ft
 from dotenv import load_dotenv
 from supabase import create_client
 
 
-# Загружаем настройки из .env
-load_dotenv()
+# Путь к .env рядом с main.py
+ENV_PATH = Path(__file__).resolve().parent / ".env"
+
+# Загружаем настройки
+load_dotenv(dotenv_path=ENV_PATH, override=True)
 
 SUPABASE_URL = os.getenv("SUPABASE_URL")
 SUPABASE_KEY = os.getenv("SUPABASE_KEY")
 
+print("ENV найден:", ENV_PATH.exists())
+print("URL загружен:", bool(SUPABASE_URL))
+print("KEY загружен:", bool(SUPABASE_KEY))
+
 if not SUPABASE_URL or not SUPABASE_KEY:
-    raise RuntimeError("Не найдены SUPABASE_URL или SUPABASE_KEY в .env")
+    raise RuntimeError(
+        "Не найдены SUPABASE_URL или SUPABASE_KEY"
+    )
 
 # Подключаемся к Supabase
 supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
