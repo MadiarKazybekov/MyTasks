@@ -1,0 +1,19 @@
+
+[project]
+name = "my-tasks"
+version = "1.0.0"
+description = "My Tasks - Flet To-Do application"
+requires-python = ">=3.14"
+dependencies = [
+    "flet==1.1.4",
+    "flet-cli",
+    "supabase",
+    "python-dotenv",
+]
+
+[tool.flet]
+org = "com.madiar"
+product = "My Tasks"
+
+[tool.flet.app]
+path = "."
