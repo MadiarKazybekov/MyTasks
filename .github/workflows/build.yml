@@ -28,5 +28,6 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: MyTasks-APK
-          path: ${{ steps.build.outputs.output-path }}/build/apk/*.apk
+          path: ${{ steps.build.outputs.output-path }}/*.apk
           if-no-files-found: error
+
