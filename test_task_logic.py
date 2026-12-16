@@ -1,7 +1,7 @@
 
 import pytest
 
-from task_logic import normalize_task_title, calculate_task_progress
+from task_logic import normalize_task_title, calculate_task_progress, is_valid_task_title
 
 
 # Тесты нормализации названия задачи
@@ -38,3 +38,20 @@ def test_normalize_task_title(value, expected):
 )
 def test_calculate_task_progress(tasks, expected):
     assert calculate_task_progress(tasks) == expected
+from task_logic import is_valid_task_title
+
+# TDD: тесты проверки названия задачи
+def test_valid_task_title():
+    assert is_valid_task_title("Купить хлеб") is True
+
+
+def test_empty_task_title():
+    assert is_valid_task_title("") is False
+
+
+def test_spaces_task_title():
+    assert is_valid_task_title("   ") is False
+
+
+def test_none_task_title():
+    assert is_valid_task_title(None) is False
