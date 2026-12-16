@@ -1,10 +1,9 @@
 import os
 from pathlib import Path
-
 import flet as ft
 from dotenv import load_dotenv
 from supabase import create_client
-
+from task_logic import normalize_task_title, calculate_task_progress
 
 # Путь к .env рядом с main.py
 ENV_PATH = Path(__file__).resolve().parent / ".env"
@@ -54,13 +53,11 @@ def main(page: ft.Page):
     status = ft.Text(size=12, color="#64748B")
 
     def update_counter():
-        total = len(tasks.controls)
-        completed = sum(
-            1 for item in tasks.controls
-            if item.controls[0].value
-        )
+        completed, total = calculate_task_progress([
+            {"done": item.controls[0].value}
+            for item in tasks.controls
+        ])
         counter.value = f"Мои задачи ({completed}/{total})"
-
     # Загружаем задачи из базы данных
     def load_tasks():
         try:
@@ -147,7 +144,7 @@ def main(page: ft.Page):
 
     # Добавляем задачу в Supabase
     def add_task(e):
-        title = (task_input.value or "").strip()
+        title = normalize_task_title(task_input.value)
 
         if not title:
             return
