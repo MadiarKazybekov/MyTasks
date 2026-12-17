@@ -2,3 +2,6 @@ flet==1.1.4
 supabase
 python-dotenv
 behave==1.3.3
+pytest
+pytest-cov
+flake8
